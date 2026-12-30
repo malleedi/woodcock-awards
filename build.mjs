@@ -1,4 +1,4 @@
-// Turns content/*.mjs into the pages in site/. Run: node build.mjs
+// Turns content/*.mjs into the pages in docs/. Run: node build.mjs
 import { readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import home from './content/home.mjs';
@@ -18,7 +18,7 @@ const inline = (s) => esc(s)
 const paras = (list = []) => list.map((p) => `<p>${inline(p)}</p>`).join('\n');
 
 const checkFile = (path) => {
-  if (!existsSync(root + 'site/' + path)) throw new Error(`Missing file: site/${path}`);
+  if (!existsSync(root + 'docs/' + path)) throw new Error(`Missing file: docs/${path}`);
   return path;
 };
 
@@ -165,12 +165,12 @@ ${years.map((y) => `    <li><a class="entry" href="${y.year}/index.html"><span c
 </main>`,
 });
 
-writeFileSync(root + 'site/index.html', homePage());
+writeFileSync(root + 'docs/index.html', homePage());
 years.forEach((y, i) => {
-  mkdirSync(`${root}site/${y.year}`, { recursive: true });
-  writeFileSync(`${root}site/${y.year}/index.html`, yearPage(y, i));
+  mkdirSync(`${root}docs/${y.year}`, { recursive: true });
+  writeFileSync(`${root}docs/${y.year}/index.html`, yearPage(y, i));
 });
-writeFileSync(root + 'site/icon.svg', bird
+writeFileSync(root + 'docs/icon.svg', bird
   .replace('<svg class="bird" viewBox="0 0 132 74" aria-hidden="true">', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -35 144 144"><rect x="-6" y="-35" width="144" height="144" fill="#1b2031"/>')
   .replaceAll('currentColor', '#e9e7ec').replace('class="bird-eye"', 'fill="#1b2031"').replace('class="bird-thread"', 'stroke="#d6357f"').replace('stroke-width="1.500"', 'stroke-width="3"'));
 console.log(`Built the homepage and ${years.length} ceremony page(s): ${years.map((y) => y.year).join(', ')}`);

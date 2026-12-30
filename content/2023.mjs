@@ -1,6 +1,6 @@
 // The Woodcock Awards 2023, ported from Notion.
 // Text supports *italic*, **bold** and [links](https://...).
-// Images and clips are file names inside site/media/2023/.
+// Images and clips are file names inside docs/media/2023/.
 
 export default {
   year: 2023,
